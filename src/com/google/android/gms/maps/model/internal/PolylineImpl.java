@@ -111,10 +111,7 @@ public class PolylineImpl extends IPolylineDelegate.Stub {
 
     @Override
     public boolean equalsRemote(IPolylineDelegate other) throws RemoteException {
-        if (other.getId().equals(getId())) {
-            return true;
-        }
-        return false;
+        return other.getId().equals(getId());
     }
 
     @Override
