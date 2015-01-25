@@ -16,12 +16,14 @@
 
 package com.google.android.gms.maps.model;
 
+import org.microg.gms.PublicApi;
 import org.microg.safeparcel.AutoSafeParcelable;
 
 /**
  * Defines options for a polygon.
  * TODO
  */
+@PublicApi
 public class PolygonOptions extends AutoSafeParcelable {
     public PolygonOptions() {
     }
