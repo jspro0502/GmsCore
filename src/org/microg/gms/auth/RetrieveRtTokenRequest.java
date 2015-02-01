@@ -17,24 +17,14 @@
 package org.microg.gms.auth;
 
 import android.content.Context;
-import android.os.Build;
-
-import org.microg.gms.Constants;
-
-import java.util.Locale;
 
 /**
  * This request will retrieve a rt token (oauth2rt) from an access token (oauth2)
  */
 public class RetrieveRtTokenRequest extends GmsAddAccountRequest {
-    public RetrieveRtTokenRequest(Context context, String token) {
-        this(Locale.getDefault(), Build.VERSION.SDK_INT, Constants.MAX_REFERENCE_VERSION,
-                Build.DEVICE, Build.ID, null /*TODO*/, token);
-    }
 
-    public RetrieveRtTokenRequest(Locale locale, int sdkVersion, int gmsVersion, String deviceName,
-                                  String buildVersion, String androidIdHex, String token) {
-        super(locale, sdkVersion, gmsVersion, deviceName, buildVersion, androidIdHex, token);
+    public RetrieveRtTokenRequest(Context context, String token) {
+        super(context, token);
         this.isAccessToken = true;
         this.droidguardResults = null; // TODO
     }
