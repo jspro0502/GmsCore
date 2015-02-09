@@ -18,6 +18,6 @@
     android:accountPreferences="@xml/account_preferences"
     android:accountType="@string/google_account_type"
     android:customTokens="true"
-    android:icon="@drawable/auth_gls_ic_google_selected"
-    android:smallIcon="@drawable/auth_gls_ic_google_minitab_selected"
+    android:icon="@drawable/proprietary_auth_gls_ic_google_selected"
+    android:smallIcon="@drawable/proprietary_auth_gls_ic_google_minitab_selected"
     android:label="@string/google_account_label" />
