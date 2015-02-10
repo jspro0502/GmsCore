@@ -22,8 +22,10 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.RemoteException;
 import android.util.Log;
-import org.microg.gms.AbstractGmsServiceBroker;
+
 import com.google.android.gms.common.internal.IGmsCallbacks;
+
+import org.microg.gms.AbstractGmsServiceBroker;
 import org.microg.gms.location.GoogleLocationManagerServiceImpl;
 
 import static org.microg.gms.common.Constants.ACTION_GMS_LOCATION_MANAGER_SERVICE_START;
@@ -35,7 +37,7 @@ public class GoogleLocationManagerService extends Service {
     private AbstractGmsServiceBroker broker = new AbstractGmsServiceBroker() {
         @Override
         public void getGoogleLocationManagerService(IGmsCallbacks callback, int versionCode,
-                String packageName, Bundle params) throws RemoteException {
+                                                    String packageName, Bundle params) throws RemoteException {
             Log.d(TAG, "bound by: " + packageName);
             callback.onPostInitComplete(0, impl.asBinder(), null);
         }
