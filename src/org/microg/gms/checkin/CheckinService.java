@@ -24,7 +24,6 @@ import java.io.IOException;
 
 public class CheckinService extends IntentService {
     private static final String TAG = "GmsCheckinService";
-    public static final String CHECKIN_ACTION = "com.google.android.gsf.checkin.CHECKIN";
 
     public CheckinService() {
         super(TAG);
@@ -32,15 +31,14 @@ public class CheckinService extends IntentService {
 
     @Override
     protected void onHandleIntent(Intent intent) {
-        if (CHECKIN_ACTION.equals(intent.getAction())) {
-            try {
-                LastCheckinInfo info = CheckinManager.checkin(this);
-                if (info != null) {
-                    Log.d(TAG, "Checked in as " + Long.toHexString(info.androidId));
-                }
-            } catch (IOException e) {
-                Log.w(TAG, e);
+        try {
+            LastCheckinInfo info = CheckinManager.checkin(this);
+            if (info != null) {
+                Log.d(TAG, "Checked in as " + Long.toHexString(info.androidId));
             }
+        } catch (Exception e) {
+            Log.w(TAG, e);
         }
+        stopSelf();
     }
 }
