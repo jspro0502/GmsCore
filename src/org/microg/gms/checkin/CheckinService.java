@@ -23,7 +23,7 @@ import android.util.Log;
 import java.io.IOException;
 
 public class CheckinService extends IntentService {
-    private static final String TAG = "GmsCheckinService";
+    private static final String TAG = "GmsCheckinSvc";
 
     public CheckinService() {
         super(TAG);

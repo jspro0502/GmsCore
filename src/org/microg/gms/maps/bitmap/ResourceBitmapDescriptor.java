@@ -21,8 +21,6 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 
 public class ResourceBitmapDescriptor extends AbstractBitmapDescriptor {
-    private static final String TAG = ResourceBitmapDescriptor.class.getName();
-
     private int resourceId;
 
     public ResourceBitmapDescriptor(int resourceId) {
