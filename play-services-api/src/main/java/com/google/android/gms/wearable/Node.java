@@ -27,10 +27,10 @@ public interface Node {
      * Returns a human readable description of the node. Sometimes generated from the Bluetooth
      * device name
      */
-    public abstract String getDisplayName();
+    String getDisplayName();
 
     /**
      * Returns an opaque string that represents a node in the Android Wear network.
      */
-    public abstract String getId();
+    String getId();
 }
