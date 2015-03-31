@@ -16,7 +16,24 @@
 
 package org.microg.gms.wearable;
 
+import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.common.api.PendingResult;
+import com.google.android.gms.common.api.Status;
 import com.google.android.gms.wearable.MessageApi;
 
 public class MessageApiImpl implements MessageApi {
+    @Override
+    public PendingResult<Status> addListener(GoogleApiClient client, MessageListener listener) {
+        return null;
+    }
+
+    @Override
+    public PendingResult<Status> removeListener(GoogleApiClient client, MessageListener listener) {
+        return null;
+    }
+
+    @Override
+    public PendingResult<SendMessageResult> sendMessage(GoogleApiClient client, String nodeId, String path, byte[] data) {
+        return null;
+    }
 }

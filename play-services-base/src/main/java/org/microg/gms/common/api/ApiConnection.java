@@ -17,11 +17,11 @@
 package org.microg.gms.common.api;
 
 public interface ApiConnection {
-    public void connect();
+    void connect();
 
-    public void disconnect();
+    void disconnect();
 
-    public boolean isConnected();
+    boolean isConnected();
 
     boolean isConnecting();
 }
