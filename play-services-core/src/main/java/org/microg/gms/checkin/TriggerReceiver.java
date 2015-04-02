@@ -27,6 +27,7 @@ public class TriggerReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         Log.d(TAG, "Trigger checkin: " + intent);
+
         Intent subIntent = new Intent(context, CheckinService.class);
         if ("android.provider.Telephony.SECRET_CODE".equals(intent.getAction())) {
             subIntent.putExtra("force", true);
