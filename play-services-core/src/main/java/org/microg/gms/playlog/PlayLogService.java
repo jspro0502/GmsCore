@@ -16,33 +16,24 @@
 
 package org.microg.gms.playlog;
 
-import android.app.Service;
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.IBinder;
 import android.os.RemoteException;
-import android.util.Log;
 
 import com.google.android.gms.common.internal.GetServiceRequest;
 import com.google.android.gms.common.internal.IGmsCallbacks;
 
-import org.microg.gms.AbstractGmsServiceBroker;
+import org.microg.gms.BaseService;
 import org.microg.gms.common.Services;
 
-public class PlayLogService extends Service {
-    private static final String TAG = "GmsPlayLogSvc";
+public class PlayLogService extends BaseService {
 
     private PlayLogServiceImpl playLogService = new PlayLogServiceImpl();
-    private AbstractGmsServiceBroker broker = new AbstractGmsServiceBroker(Services.PLAY_LOG.SERVICE_ID) {
-        @Override
-        public void handleServiceRequest(IGmsCallbacks callback, GetServiceRequest request) throws RemoteException {
-            Log.d(TAG, "bound by: " + request);
-            callback.onPostInitComplete(0, playLogService.asBinder(), null);
-        }
-    };
+
+    public PlayLogService() {
+        super("GmsPlayLogSvc", Services.PLAY_LOG.SERVICE_ID);
+    }
 
     @Override
-    public IBinder onBind(Intent intent) {
-        return broker.asBinder();
+    public void handleServiceRequest(IGmsCallbacks callback, GetServiceRequest request) throws RemoteException {
+        callback.onPostInitComplete(0, playLogService.asBinder(), null);
     }
 }
