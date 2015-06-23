@@ -24,12 +24,21 @@ import com.google.android.gms.playlog.internal.IPlayLogService;
 import com.google.android.gms.playlog.internal.LogEvent;
 import com.google.android.gms.playlog.internal.PlayLoggerContext;
 
+import java.util.List;
+
 public class PlayLogServiceImpl extends IPlayLogService.Stub {
     private static final String TAG = "GmsPlayLogSvcImpl";
 
     @Override
-    public void event(String packageName, PlayLoggerContext context, LogEvent event) throws RemoteException {
-        Log.d(TAG, packageName + " event:" + event + " context:" + context);
+    public void onEvent(String packageName, PlayLoggerContext context, LogEvent event) throws RemoteException {
+        Log.d(TAG, "onEvent: context[packageName]:" + context.packageName + " event[tag]:" + event.tag);
+    }
+
+    @Override
+    public void onMultiEvent(String packageName, PlayLoggerContext context, List<LogEvent> events) throws RemoteException {
+        for (LogEvent event : events) {
+            onEvent(packageName, context, event);
+        }
     }
 
     @Override
