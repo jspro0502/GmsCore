@@ -16,8 +16,47 @@
 
 package com.google.android.gms.wearable.internal;
 
-import org.microg.safeparcel.AutoSafeParcelable;
+import com.google.android.gms.wearable.DataItemAsset;
 
-public class DataItemAssetParcelable extends AutoSafeParcelable {
+import org.microg.safeparcel.AutoSafeParcelable;
+import org.microg.safeparcel.SafeParceled;
+
+public class DataItemAssetParcelable extends AutoSafeParcelable implements DataItemAsset {
+
+    @SafeParceled(1)
+    private int versionCode = 1;
+    @SafeParceled(2)
+    private String id;
+    @SafeParceled(3)
+    private String key;
+
+    private DataItemAssetParcelable() {
+    }
+
+    public DataItemAssetParcelable(String id, String key) {
+        this.id = id;
+        this.key = key;
+    }
+
+    @Override
+    public String getDataItemKey() {
+        return key;
+    }
+
+    @Override
+    public String getId() {
+        return id;
+    }
+
+    @Override
+    public DataItemAsset freeze() {
+        return this;
+    }
+
+    @Override
+    public boolean isDataValid() {
+        return true;
+    }
+
     public static final Creator<DataItemAssetParcelable> CREATOR = new AutoCreator<DataItemAssetParcelable>(DataItemAssetParcelable.class);
 }
