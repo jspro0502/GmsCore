@@ -16,5 +16,8 @@
 
 package com.google.android.gms.location.internal;
 
-public class ClientIdentity {
+import org.microg.safeparcel.AutoSafeParcelable;
+
+public class ClientIdentity extends AutoSafeParcelable {
+    public static final Creator<ClientIdentity> CREATOR = new AutoCreator<ClientIdentity>(ClientIdentity.class);
 }
