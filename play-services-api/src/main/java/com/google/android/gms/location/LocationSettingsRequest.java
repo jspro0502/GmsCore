@@ -16,8 +16,27 @@
 
 package com.google.android.gms.location;
 
+import org.microg.gms.common.PublicApi;
 import org.microg.safeparcel.AutoSafeParcelable;
+import org.microg.safeparcel.SafeParceled;
 
+import java.util.List;
+
+@PublicApi
 public class LocationSettingsRequest extends AutoSafeParcelable {
+    @SafeParceled(1000)
+    private int versionCode = 2;
+
+    @SafeParceled(value = 1, subClass = LocationRequest.class)
+    @PublicApi(exclude = true)
+    public List<LocationRequest> requests;
+
+    @SafeParceled(2)
+    @PublicApi(exclude = true)
+    public boolean alwaysShow;
+
+    @PublicApi(exclude = true)
+    public boolean needBle;
+
     public static final Creator<LocationSettingsRequest> CREATOR = new AutoCreator<LocationSettingsRequest>(LocationSettingsRequest.class);
 }
