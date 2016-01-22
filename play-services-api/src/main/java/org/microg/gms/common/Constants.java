@@ -22,34 +22,8 @@ public class Constants {
      * Does not necessarily mean anything.
      */
     public static final int MAX_REFERENCE_VERSION = 8489000;
-    public static final String KEY_MOCK_LOCATION = "mockLocation";
-    public static final String DEFAULT_ACCOUNT = "<<default account>>";
     public static final String GMS_PACKAGE_NAME = "com.google.android.gms";
+    public static final String GSF_PACKAGE_NAME = "com.google.android.gsf";
     public static final String GMS_PACKAGE_SIGNATURE_SHA1 = "38918a453d07199354f8b19af05ec6562ced5788";
-    public static final String SCOPE_GET_ACCOUNT_ID = "^^_account_id_^^";
 
-    /**
-     * No base map tiles.
-     */
-    public static final int MAP_TYPE_NONE = 0;
-
-    /**
-     * Basic maps.
-     */
-    public static final int MAP_TYPE_NORMAL = 1;
-
-    /**
-     * Satellite maps with no labels.
-     */
-    public static final int MAP_TYPE_SATELLITE = 2;
-
-    /**
-     * Terrain maps.
-     */
-    public static final int MAP_TYPE_TERRAIN = 3;
-
-    /**
-     * Satellite maps with a transparent layer of major streets.
-     */
-    public static final int MAP_TYPE_HYBRID = 4;
 }
