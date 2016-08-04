@@ -51,5 +51,8 @@ android {
 }
 
 dependencies {
-    compile project(':safe-parcel')
+    compile project(':play-services-cast-api')
+    compile project(':play-services-common-api')
+    compile project(':play-services-location-api')
+    compile project(':play-services-wearable-api')
 }
