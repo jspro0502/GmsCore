@@ -18,6 +18,6 @@ package com.google.android.gms.wearable.internal;
 
 import org.microg.safeparcel.AutoSafeParcelable;
 
-public class AncsNotificationParcelable extends AutoSafeParcelable {
+public class AncsNotificationParcelable extends AutoSafeParcelable implements AncsNotification {
     public static final Creator<AncsNotificationParcelable> CREATOR = new AutoCreator<AncsNotificationParcelable>(AncsNotificationParcelable.class);
 }
