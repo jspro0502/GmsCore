@@ -20,5 +20,12 @@
 
     <uses-sdk android:minSdkVersion="9" />
 
+    <!-- Permissions required for GCM -->
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Move to play-services-measurement -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application />
 </manifest>
