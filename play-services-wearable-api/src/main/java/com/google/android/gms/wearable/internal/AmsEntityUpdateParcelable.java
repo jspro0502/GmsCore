@@ -16,6 +16,8 @@
 
 package com.google.android.gms.wearable.internal;
 
+import com.google.android.gms.wearable.AmsEntityUpdate;
+
 import org.microg.safeparcel.AutoSafeParcelable;
 
 public class AmsEntityUpdateParcelable extends AutoSafeParcelable implements AmsEntityUpdate {
