@@ -17,7 +17,6 @@
 package org.microg.gms.places;
 
 import android.os.RemoteException;
-import android.util.Log;
 
 import com.google.android.gms.common.internal.GetServiceRequest;
 import com.google.android.gms.common.internal.IGmsCallbacks;
@@ -32,6 +31,6 @@ public class GeoDataService extends BaseService {
 
     @Override
     public void handleServiceRequest(IGmsCallbacks callback, GetServiceRequest request, GmsService service) throws RemoteException {
-        Log.d(TAG, "unimplemented Method: handleServiceRequest");
+        callback.onPostInitComplete(0, new PlacesServiceImpl().asBinder(), null);
     }
 }
