@@ -24,7 +24,7 @@ public class ChannelEventParcelable extends AutoSafeParcelable {
     @SafeParceled(1)
     private int versionCode = 1;
     @SafeParceled(2)
-    public ChannelImpl channel;
+    public ChannelParcelable channel;
     @SafeParceled(3)
     public int eventType;
     @SafeParceled(4)
