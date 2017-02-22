@@ -17,32 +17,10 @@
 
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android">
-    <Preference
+    <org.microg.tools.ui.LongTextPreference
         android:selectable="false"
+        android:key="pref_snet_summary"
         android:summary="@string/snet_intro"/>
-    <PreferenceCategory android:title="@string/prefcat_configuration">
-        <org.microg.tools.ui.RadioButtonPreference
-            android:defaultValue="true"
-            android:key="snet_disabled"
-            android:summary="@string/pref_snet_status_disabled_summary"
-            android:title="@string/pref_snet_status_disabled_title"/>
-        <org.microg.tools.ui.RadioButtonPreference
-            android:checked="false"
-            android:key="snet_official"
-            android:summary="@string/pref_snet_status_official_summary"
-            android:title="@string/pref_snet_status_official_title"/>
-        <org.microg.tools.ui.RadioButtonPreference
-            android:checked="false"
-            android:key="snet_third_party"
-            android:summary="@string/pref_snet_status_third_party_summary"
-            android:title="@string/pref_snet_status_third_party_title"/>
-        <EditTextPreference
-            android:dependency="snet_third_party"
-            android:hint="https://example.com/server?key=123"
-            android:key="snet_custom_url"
-            android:summary="@string/pref_snet_custom_url_summary"
-            android:title="@string/pref_snet_custom_url_title"/>
-    </PreferenceCategory>
     <PreferenceCategory android:title="@string/prefcat_test">
         <Preference
             android:enabled="false"
