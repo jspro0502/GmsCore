@@ -32,7 +32,7 @@ class PolylineImpl(private val map: GoogleMapImpl, private val line: Line) : IPo
 
     override fun getId(): String = "l" + line.id.toString()
 
-    override fun setPoints(points: MutableList<LatLng>) {
+    override fun setPoints(points: List<LatLng>) {
         line.latLngs = points.map { it.toMapbox() }
         map.lineManager?.update(line)
     }
