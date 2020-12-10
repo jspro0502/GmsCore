@@ -30,4 +30,5 @@ description = 'microG implementation of play-services-vision'
 dependencies {
     api project(':play-services-base')
     api project(':play-services-vision-api')
+    api project(':play-services-vision-common')
 }
